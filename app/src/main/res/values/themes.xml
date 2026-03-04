@@ -1,0 +1,13 @@
+<resources>
+  <style
+		name="LeeCash"
+		parent="android:Theme.Holo.Light">
+		<item name="android:windowAnimationStyle">@style/leelcash_light</item>
+	</style>
+	
+    <style name="Theme.Custom" parent="@android:style/Theme.Light.NoTitleBar.Fullscreen">
+        <item name="android:layout_height">fill_parent</item>
+        <item name="android:layout_width">fill_parent</item>
+    </style>
+
+</resources>
