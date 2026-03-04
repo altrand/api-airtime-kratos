@@ -2,7 +2,7 @@
   <style
 		name="LeeCash"
 		parent="android:Theme.Holo.Light">
-		<item name="android:windowAnimationStyle">@style/leelcash_light</item>
+		<item name="android:windowAnimationStyle">@style/leelcash_light2</item>
 	</style>
 	
     <style name="Theme.Custom" parent="@android:style/Theme.Light.NoTitleBar.Fullscreen">

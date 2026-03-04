@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="leelcash_light2" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:activityOpenEnterAnimation">@anim/open_next_activity</item>
+        <item name="android:activityOpenExitAnimation">@anim/close_this_to_next_activity
+        </item>
+        <item name="android:textColor">#212121</item>
+        <item name="android:editTextColor">#000000</item>
+        <item name="android:textColorSecondary">#D32F2F</item>
+        <item name="android:colorError">#D32F2F</item>
+        <item name="android:textColorPrimaryInverse">#FFFFFF</item>
+    </style>
+</resources>

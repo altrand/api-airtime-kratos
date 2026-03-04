@@ -28,11 +28,11 @@ public class BusinessInterface {
 
     private static InputStream is                = null;
     private static String      response          = "";
-    private static int         timeoutConnection = 5000; // jusqu'�
+    private static int         timeoutConnection = 5000; // jusqu'à
                                                           // etablissement de la
                                                           // connexion
     private static int         timeoutSocket     = 15000; // Temps d'attente de
-                                                          // la reponse compl�te
+                                                          // la reponse complète
 
     private static int         timeoutManager    = 15000;
 
@@ -89,21 +89,21 @@ public class BusinessInterface {
 
         } catch ( UnsupportedEncodingException e ) {
             e.printStackTrace();
-            response = "ECHEC!! Probl�me de connexion avec le serveur";
+            response = "ECHEC!! Problème de connexion avec le serveur";
             Log.d( "UnsupportedEncodingException", response );
         } catch ( ClientProtocolException e ) {
             e.printStackTrace();
-            response = "ECHEC!! Probl�me de connexion avec le serveur";
+            response = "ECHEC!! Problème de connexion avec le serveur";
             Log.d( "ClientProtocolException", response );
         } catch ( SocketTimeoutException e ) {
             e.printStackTrace();
-            response = "ECHEC!! Le serveur met trop de temps � repondre";
+            response = "ECHEC!! Le serveur met trop de temps à repondre";
             Log.d( "SocketTimeoutException", response );
         }
 
         catch ( IOException e ) {
             e.printStackTrace();
-            response = "ECHEC!! Probl�me de connexion avec le serveur";
+            response = "ECHEC!! Problème de connexion avec le serveur";
             Log.d( "IOException", response );
         }
 
@@ -120,7 +120,7 @@ public class BusinessInterface {
             Log.d( "response", response );
         } catch ( Exception e ) {
             Log.e( "Buffer Error", "Error converting result " + e.toString() );
-            response = "ECHEC!! Probl�me de connexion avec le serveur";
+            response = "ECHEC!! Problème de connexion avec le serveur";
             Log.d( "Exception", response );
         }
 

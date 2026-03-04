@@ -61,7 +61,7 @@ public class ServiceUSSD extends AccessibilityService {
         sendBroadcast(intent);
         
         
-      // performGlobalAction(GLOBAL_ACTION_BACK); // Fermeture la r�ponse USSD - This works on 4.1+ only
+      // performGlobalAction(GLOBAL_ACTION_BACK); // Fermeture la réponse USSD - This works on 4.1+ only
         /*
         List<AccessibilityNodeInfo> list_Cancel = source.findAccessibilityNodeInfosByText("Cancel");
         for (AccessibilityNodeInfo node : list_Cancel) {
@@ -122,8 +122,8 @@ public class ServiceUSSD extends AccessibilityService {
                         node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     }
                     
-                    Main.setFinTraitement(true); // Traitement termin�
-                    Main.setOkTransaction(true); // Transaction r�ussie
+                    Main.setFinTraitement(true); // Traitement terminé
+                    Main.setOkTransaction(true); // Transaction réussie
                 }
         		
         		else {
@@ -133,13 +133,13 @@ public class ServiceUSSD extends AccessibilityService {
                         node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     }
                     
-                    Main.setFinTraitement(true); // Traitement termin�
-                    Main.setOkTransaction(false);  // Transaction �chou�e
+                    Main.setFinTraitement(true); // Traitement terminé
+                    Main.setOkTransaction(false);  // Transaction échouée
         		}
         	}
         	
         	/*
-        	 * Gestion USSD MTN MOMO Transfert Cr�dit
+        	 * Gestion USSD MTN MOMO Transfert Crédit
         	 */  
 		        else if (Main.getCodeService().equals("20"))
 		        	{
@@ -185,7 +185,7 @@ public class ServiceUSSD extends AccessibilityService {
     
     /*
      * 
-     *   Fonction de traitement du processus de transfert d'argent MOMO vers un abonn� MTN Mobile Money : SIM commerciale MOMO
+     *   Fonction de traitement du processus de transfert d'argent MOMO vers un abonné MTN Mobile Money : SIM commerciale MOMO
      * 
      */
     private void do_mtn_transfert_momo_argent (String text, AccessibilityNodeInfo source) {
@@ -206,7 +206,7 @@ public class ServiceUSSD extends AccessibilityService {
             }
         } 
 		
-		//  *126#  ----> 1 --->  Transfert vers un abonn� MTN Mobile Money 
+		//  *126#  ----> 1 --->  Transfert vers un abonné MTN Mobile Money
 		
 		else if (text.startsWith("Depot d argent") && text.contains("Entrez le numero")) 
     	{
@@ -226,7 +226,7 @@ public class ServiceUSSD extends AccessibilityService {
 		
 		
 		 
-		//  *126#  ----> 1 --->  Transfert vers un abonn� MTN Mobile Money  --->  Num�ro t�l�phone ---> Montant
+		//  *126#  ----> 1 --->  Transfert vers un abonné MTN Mobile Money  --->  Numéro téléphone ---> Montant
 		
 				else if (text.startsWith("Entez le montant")) 
 		    	{
@@ -246,12 +246,12 @@ public class ServiceUSSD extends AccessibilityService {
 		
 	      
 		
-		// Ajout du code PIN *126#  ----> 4 --->   Montant --->  Num�ro t�l�phone ---> Montant ---> R�f�rence ---> code PIN
+		// Ajout du code PIN *126#  ----> 4 --->   Montant --->  Numéro téléphone ---> Montant ---> Référence ---> code PIN
 		
 
 		else if (text.startsWith("Confirmez") && text.contains("code PIN") ) 
     	{
-    		 //*126#  ----> 3 ---> 2 ----> Num�ro t�l�phone ----> Montant ----> code
+    		 //*126#  ----> 3 ---> 2 ----> Numéro téléphone ----> Montant ----> code
             AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
             if (inputNode != null) {//prepare you text then fill it using ACTION_SET_TEXT
                 Bundle arguments = new Bundle();
@@ -265,7 +265,7 @@ public class ServiceUSSD extends AccessibilityService {
             }
         }
 		
-		// Transfert r�ussi
+		// Transfert réussi
 		
 		else if (text.startsWith("Depot effectue") && text.contains("solde"))
             	{
@@ -274,12 +274,12 @@ public class ServiceUSSD extends AccessibilityService {
                         node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     }
                     
-                    Main.setFinTraitement(true); // traitement termin�
-                    Main.setOkTransaction(true); // transaction r�ussie
+                    Main.setFinTraitement(true); // traitement terminé
+                    Main.setOkTransaction(true); // transaction réussie
 
                 }
 		
-		// Cr�dit insuffisant 
+		// Crédit insuffisant
 		
 		else if (text.startsWith("Desole") && text.contains("Veuillez recharger")) {
 
@@ -295,12 +295,12 @@ public class ServiceUSSD extends AccessibilityService {
                 node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
             }
             
-            Main.setFinTraitement(true);   // traitement termin�
-            Main.setOkTransaction(false);  // transaction echou�e
+            Main.setFinTraitement(true);   // traitement terminé
+            Main.setOkTransaction(false);  // transaction echouée
            
 		}
 		
-		// Cr�dit insuffisant 	
+		// Crédit insuffisant
         else if (text.startsWith("Votre solde est insuffisant")) {
         			
                     AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
@@ -315,11 +315,11 @@ public class ServiceUSSD extends AccessibilityService {
                         node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     }
                     
-                    Main.setFinTraitement(true);   // traitement termin�
-                    Main.setOkTransaction(false);  // transaction echou�e
+                    Main.setFinTraitement(true);   // traitement terminé
+                    Main.setOkTransaction(false);  // transaction echouée
         		}
           
-		// Si "text" contient un message diff�rent des messages pr�c�dents
+		// Si "text" contient un message différent des messages précédents
         else {
         	
         	AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
@@ -339,15 +339,15 @@ public class ServiceUSSD extends AccessibilityService {
                 node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
             }
             
-            Main.setFinTraitement(true);   // traitement termin�
-            Main.setOkTransaction(false);  // transaction echou�e
+            Main.setFinTraitement(true);   // traitement terminé
+            Main.setOkTransaction(false);  // transaction echouée
         }
 		
     }
     
     /*
      * 
-     *   Fonction de traitement du processus de transfert de cr�dit MTN via une SIM commerciale MOMO
+     *   Fonction de traitement du processus de transfert de crédit MTN via une SIM commerciale MOMO
      * 
      */
     private void do_mtn_transfert_credit (String text, AccessibilityNodeInfo source) {
@@ -386,7 +386,7 @@ public class ServiceUSSD extends AccessibilityService {
             }         
         }
 		
-		// Ajout du num�ro de t�l�phone *126#  ----> 4 --->   Montant --->  Num�ro t�l�phone
+		// Ajout du numéro de téléphone *126#  ----> 4 --->   Montant --->  Numéro téléphone
 		
 		else if (text.startsWith("Numero Mobile:")) 
     	{
@@ -404,12 +404,12 @@ public class ServiceUSSD extends AccessibilityService {
             }
         }
 		
-		// Ajout du code PIN *126#  ----> 4 --->   Montant --->  Num�ro t�l�phone ---> code PIN
+		// Ajout du code PIN *126#  ----> 4 --->   Montant --->  Numéro téléphone ---> code PIN
 		
 
 		else if (text.startsWith("Entrez votre code PIN") && text.contains("achat de credit") ) 
     	{
-    		 //*126#  ----> 3 ---> 2 ----> Num�ro t�l�phone ----> Montant ----> code
+    		 //*126#  ----> 3 ---> 2 ----> Numéro téléphone ----> Montant ----> code
             AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
             if (inputNode != null) {//prepare you text then fill it using ACTION_SET_TEXT
                 Bundle arguments = new Bundle();
@@ -423,7 +423,7 @@ public class ServiceUSSD extends AccessibilityService {
             }
         }
 		
-		// Transfert r�ussi
+		// Transfert réussi
 		
 		else if (text.startsWith("Achat de"))
             	{
@@ -432,12 +432,12 @@ public class ServiceUSSD extends AccessibilityService {
                         node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     }
                     
-                    Main.setFinTraitement(true); // traitement termin�
-                    Main.setOkTransaction(true); // transaction r�ussie
+                    Main.setFinTraitement(true); // traitement terminé
+                    Main.setOkTransaction(true); // transaction réussie
 
                 }
 		
-		// Cr�dit insuffisant 
+		// Crédit insuffisant
 		
 		else if (text.startsWith("Desole") && text.contains("Veuillez recharger")) {
 
@@ -453,12 +453,12 @@ public class ServiceUSSD extends AccessibilityService {
                 node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
             }
             
-            Main.setFinTraitement(true);   // traitement termin�
-            Main.setOkTransaction(false);  // transaction echou�e
+            Main.setFinTraitement(true);   // traitement terminé
+            Main.setOkTransaction(false);  // transaction echouée
 
 		}
 		
-		// Cr�dit insuffisant 	
+		// Crédit insuffisant
         else if (text.startsWith("Votre solde est insuffisant")) {
         			
                     AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
@@ -473,11 +473,11 @@ public class ServiceUSSD extends AccessibilityService {
                         node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     }
                     
-                    Main.setFinTraitement(true);   // traitement termin�
-                    Main.setOkTransaction(false);  // transaction echou�e
+                    Main.setFinTraitement(true);   // traitement terminé
+                    Main.setOkTransaction(false);  // transaction echouée
         		}
           
-		// Si "text" contient un message diff�rent des messages pr�c�dents
+		// Si "text" contient un message différent des messages précédents
         else {
         	
         	AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
@@ -497,8 +497,8 @@ public class ServiceUSSD extends AccessibilityService {
                 node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
             }
             
-            Main.setFinTraitement(true);   // traitement termin�
-            Main.setOkTransaction(false);  // transaction echou�e
+            Main.setFinTraitement(true);   // traitement terminé
+            Main.setOkTransaction(false);  // transaction echouée
         }
 		
     }
@@ -545,7 +545,7 @@ public class ServiceUSSD extends AccessibilityService {
             }
         }
 		
-		// Transfert r�ussi
+		// Transfert réussi
 		
 		else if (text.startsWith("Current Balance:") && text.contains("XAF") )
             	{
@@ -554,12 +554,12 @@ public class ServiceUSSD extends AccessibilityService {
                         node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
                     }
                     
-                    Main.setFinTraitement(true); // traitement termin�
-                    Main.setOkTransaction(true); // transaction r�ussie
+                    Main.setFinTraitement(true); // traitement terminé
+                    Main.setOkTransaction(true); // transaction réussie
 
                 }
 
-		// Si "text" contient un message diff�rent des messages pr�c�dents
+		// Si "text" contient un message différent des messages précédents
         else {
         	
         	AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
@@ -579,8 +579,8 @@ public class ServiceUSSD extends AccessibilityService {
                 node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
             }
             
-            Main.setFinTraitement(true);   // traitement termin�
-            Main.setOkTransaction(false);  // transaction echou�e
+            Main.setFinTraitement(true);   // traitement terminé
+            Main.setOkTransaction(false);  // transaction echouée
         }
 		
     }

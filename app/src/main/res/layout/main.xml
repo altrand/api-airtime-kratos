@@ -1,15 +1,17 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:background="@drawable/diag_layout_fieldset_background"
-    android:layout_width="fill_parent"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:alpha="0.8"
+    android:fitsSystemWindows="true"
      tools:context=".Main"
      >
 
-<RelativeLayout 
+<RelativeLayout
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
     android:layout_marginLeft="5dp"
     android:layout_marginRight="5dp"
     >
@@ -44,7 +46,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" 
+            android:orientation="vertical"
             android:background="@drawable/design_demarrage"
             android:layout_marginTop="5dp"
             >
@@ -58,12 +60,12 @@
                     android:id="@+id/textView1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                   
+
                     android:text="Fréquence (ms) :"
                     android:textColor="#2980b9"
                     android:textSize="20sp"
                     android:textStyle="bold"
-                    android:typeface="serif" 
+                    android:typeface="serif"
                      android:gravity="center"
                     />
 
@@ -72,14 +74,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:hint="Défaut = 60000 ms"
+                    android:hint="Défaut = 6000 ms"
                     android:inputType="number"
                     android:singleLine="true"
                     android:textSize="20sp"
                     android:typeface="serif" />
 
-                   
-               
+
+
             </LinearLayout>
 
             <LinearLayout
@@ -192,7 +194,7 @@
             android:background="@drawable/design_demarrage"
             android:layout_marginTop="5dp"
             android:layout_marginBottom="5dp"
-            
+
              >
 
             <LinearLayout
@@ -263,6 +265,6 @@
         </LinearLayout>
 
     </LinearLayout>
-    
+
 </RelativeLayout>
 </ScrollView>

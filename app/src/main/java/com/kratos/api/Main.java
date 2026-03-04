@@ -24,7 +24,7 @@ import com.kratos.api.tools.ServiceNotification;
 public class Main extends Activity {
 
     private static final String  EN_MARCHE                            = "en marche";
-    private static final int  TIME_FREQUENCE                            = 60000;
+    private static final int  TIME_FREQUENCE                            = 6000;
     private static final String  EN_ARRET                            = "en arret";
     private static final String  ANDROID_IDENTIFIANT                            = "leecashAndroid01";
     
@@ -59,14 +59,14 @@ public class Main extends Activity {
 		inputEntreprise =(Spinner)findViewById(R.id.inputEntreprise); 
 		editIdentifiant =(EditText)findViewById(R.id.identifiant); 
 		
-		// Cr�ation de la liste de service
+		// Création de la liste de service
 		list_service = new ArrayList<String>();
 		list_service.add("Orange - Orange Money");
-		list_service.add("Orange - Transfert cr�dit");
+		list_service.add("Orange - Transfert crédit");
 		list_service.add("MTN - Mobile Money");
-		list_service.add("MTN - Transfert cr�dit");
+		list_service.add("MTN - Transfert crédit");
 		
-		// Cr�ation de la liste des codes service
+		// Création de la liste des codes service
 		list_code_service = new ArrayList<String>();
 		list_code_service.add("11");
 		list_code_service.add("10");
@@ -82,7 +82,7 @@ public class Main extends Activity {
 		afficheTypeService(); // ajout d'un listener au spinner
 
 			        
-		/** D�marrage du service de notifications **/
+		/** Démarrage du service de notifications **/
        
 		buttonValidation.setOnClickListener(new OnClickListener()
 	        {
@@ -96,7 +96,8 @@ public class Main extends Activity {
 				if ( tempFrequence == null ) 
 				{
 					isConfiguration = false;
-					editFrequence.setError( "Veuillez entrer une fr�quence" );
+					editFrequence.setError( "Veuillez entrer une fréquence" );
+					editFrequence.requestFocus();
 				}
 					
 				
@@ -116,7 +117,7 @@ public class Main extends Activity {
 					else if (Integer.parseInt(tempFrequence)<=TIME_FREQUENCE)
 					{
 						isConfiguration = false;
-						editFrequence.setError( "La fr�quence doit etre > "+TIME_FREQUENCE+ " ms" );	
+						editFrequence.setError( "La fréquence doit etre > "+TIME_FREQUENCE+ " ms" );	
 					}
 						
 					else if (tempIdentifiant == null)
@@ -131,7 +132,7 @@ public class Main extends Activity {
 						identifiant = tempIdentifiant;
 						isConfiguration = true;
 						 putVibreur();
-						 Toast.makeText(getApplicationContext(), "Param�trage OK" , Toast.LENGTH_SHORT).show();
+						 Toast.makeText(getApplicationContext(), "Paramétrage OK" , Toast.LENGTH_SHORT).show();
 					}
 
 					
@@ -154,7 +155,7 @@ public class Main extends Activity {
 						startService( new Intent( Main.this, ServiceNotification.class ) );
 						textFonctionnement.setText(EN_MARCHE);
 						isStart = true;
-						Toast.makeText(getApplicationContext(), "D�marrage du service" , Toast.LENGTH_SHORT).show();
+						Toast.makeText(getApplicationContext(), "Démarrage du service" , Toast.LENGTH_SHORT).show();
 						putVibreur();
 					}
 					
@@ -163,7 +164,7 @@ public class Main extends Activity {
 				}
 				
 				else {
-					Toast.makeText(getApplicationContext(), "Param�trage incorrect !" , Toast.LENGTH_SHORT).show();
+					Toast.makeText(getApplicationContext(), "Paramétrage incorrect !" , Toast.LENGTH_SHORT).show();
 				}
 				 
 			}
@@ -231,7 +232,7 @@ public class Main extends Activity {
 	}
 	
  /*
-  * Gestion de la s�lection au niveau du spinner du type de service
+  * Gestion de la sélection au niveau du spinner du type de service
   */
 	public void afficheTypeService() {
 		inputEntreprise.setOnItemSelectedListener( new OnItemSelectedListener() {
@@ -248,7 +249,7 @@ public class Main extends Activity {
                    }
 
             public void onNothingSelected( AdapterView<?> parent ) {
-            	setCodeService(list_code_service.get( 0 )); // Choix par d�faut = Orange Money
+            	setCodeService(list_code_service.get( 0 )); // Choix par défaut = Orange Money
             	setEntreprise("orange"); 
             }
         } );
@@ -281,7 +282,7 @@ public void onSaveInstanceState( Bundle savedInstanceState ) {
     // killed and restarted.
     savedInstanceState.putStringArrayList( "list_service", list_service);
     savedInstanceState.putStringArrayList( "list_service", list_code_service);
-    // infos liees � Logic
+    // infos liees é Logic
     savedInstanceState.putString( "identifiant", identifiant );
     savedInstanceState.putString( "frequence", frequence );
     savedInstanceState.putString( "entreprise", entreprise );
@@ -315,7 +316,7 @@ public void onRestoreInstanceState( Bundle savedInstanceState ) {
     isConfiguration = savedInstanceState.getBoolean( "isConfiguration");
     
     /*
-     *  Gestion du r�affichage des donn�es
+     *  Gestion du réaffichage des données
      */
     
     if (isStart)

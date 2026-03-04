@@ -171,7 +171,7 @@ public class ServiceNotification extends Service implements  Observer{
                     	solde_serveur = json_response.getString( "solde" );
                     	service_serveur = json_response.getString( "service" );
                     	
-                    	// Enregistrement des donn�es
+                    	// Enregistrement des données
                     	Main.setTelephone(telephone_serveur);
                     	Main.setMontant(montant_serveur);
                     	
@@ -190,7 +190,7 @@ public class ServiceNotification extends Service implements  Observer{
                 else {
 
                     ok = false;
-                    resultat = "Echec connexion serveur : V�rifier votre connexion internet";
+                    resultat = "Echec connexion serveur : Vérifier votre connexion internet";
                       }
 
             } catch ( Exception e ) {
@@ -212,7 +212,7 @@ public class ServiceNotification extends Service implements  Observer{
 
             if ( ok ) {// connection with server is correct
                
-            	if (service_serveur.equals("10")) { // Orange - Transfert cr�dit
+            	if (service_serveur.equals("10")) { // Orange - Transfert crédit
             		
             		
 		                	 String ussdCode = Uri.encode("#") + "189" + Uri.encode("*") + "1" + Uri.encode("*") + 
@@ -228,7 +228,7 @@ public class ServiceNotification extends Service implements  Observer{
             	else if (service_serveur.equals("11")) { // Orange - Orange Money
             		
             	}
-                else if (service_serveur.equals("20")) // MTN - Transfert cr�dit
+                else if (service_serveur.equals("20")) // MTN - Transfert crédit
 	                { 	
 		               
                 	String ussdCode = "*" + "126" + Uri.encode("#");
@@ -302,11 +302,11 @@ public class ServiceNotification extends Service implements  Observer{
 		
 		
 		/*
-		 *  Interpr�tation de la reponse USSD
+		 *  Interprétation de la reponse USSD
 		 */
 		
 		    /*
-		     *  Orange Transfert cr�dit -- OKKKKKKKK
+		     *  Orange Transfert crédit -- OKKKKKKKK
 		     */
 		if (Main.getCodeService().equals("10"))
 		{
@@ -326,14 +326,14 @@ public class ServiceNotification extends Service implements  Observer{
 			 }
 		} 
 			 /*
-		     *  Orange Mobile Money -- � terminer
+		     *  Orange Mobile Money -- à terminer
 		     */
 		else if (Main.getCodeService().equals("11"))	
         {
 			
 		} 
 			 /*
-		     *  MTN Transfert cr�dit
+		     *  MTN Transfert crédit
 		     */
 		else if (Main.getCodeService().equals("20"))
 		{
@@ -498,7 +498,7 @@ public class ServiceNotification extends Service implements  Observer{
             if ( ok ) {// connection with server is correct
                
             	
-            	Toast.makeText(getApplicationContext(), "Mise � jour r�ussie id =" + myIdentifiant, Toast.LENGTH_SHORT).show();
+            	Toast.makeText(getApplicationContext(), "Mise à jour réussie id =" + myIdentifiant, Toast.LENGTH_SHORT).show();
             	
             	//Toast.makeText(getApplicationContext(), "connexion ok avec serveur: id = "+ identifiant , Toast.LENGTH_SHORT).show();
             	
@@ -639,7 +639,7 @@ class CreerSoldeSim extends AsyncTask<String, String, String> {
             if ( ok ) {// connection with server is correct
                
             	
-            	Toast.makeText(getApplicationContext(), "Enregistrement solde r�ussi" , Toast.LENGTH_SHORT).show();
+            	Toast.makeText(getApplicationContext(), "Enregistrement solde réussi" , Toast.LENGTH_SHORT).show();
 
 
             } else {// connection with server is incorrect
@@ -655,7 +655,7 @@ class CreerSoldeSim extends AsyncTask<String, String, String> {
 
 public void onDestroy() {
 	 Log.i(TAG, "onCreate() , service stopped...");
-	Toast.makeText(getApplicationContext(), " service arret�..." , Toast.LENGTH_SHORT).show();
+	Toast.makeText(getApplicationContext(), " service arreté..." , Toast.LENGTH_SHORT).show();
 	
 	// Stop service when done
     if ( task != null ) {
