@@ -35,9 +35,9 @@ import com.kratos.api.ussd.ObserverObj;
 
 public class ServiceNotification extends Service implements  Observer{
     private String                response;
-    private static final String URL_GET_TRANSACTION = "http://192.168.1.4:8080/LeeCash/getUSSD";
-    private static final String URL_UPDATE_TRANSACTION = "http://192.168.1.4:8080/LeeCash/updateTransaction";
-    private static final String URL_CREER_SOLDE_SIM = "http://192.168.1.4:8080/LeeCash/updateSoldeSim";
+    private static final String URL_GET_TRANSACTION = "http://localhost:8080/LeeCash/getUSSD";
+    private static final String URL_UPDATE_TRANSACTION = "http://localhost:8080/LeeCash/updateTransaction";
+    private static final String URL_CREER_SOLDE_SIM = "http://localhost:8080/LeeCash/updateSoldeSim";
     private static final String TAG = "BackgroundAPIService";
     private Timer                                timer;
     private TimerTask                            task;
