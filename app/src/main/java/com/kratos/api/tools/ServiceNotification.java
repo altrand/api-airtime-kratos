@@ -35,9 +35,9 @@ import com.kratos.api.ussd.ObserverObj;
 
 public class ServiceNotification extends Service implements  Observer{
     private String                response;
-    private static final String URL_GET_TRANSACTION = "http://localhost:8080/LeeCash/getUSSD";
-    private static final String URL_UPDATE_TRANSACTION = "http://localhost:8080/LeeCash/updateTransaction";
-    private static final String URL_CREER_SOLDE_SIM = "http://localhost:8080/LeeCash/updateSoldeSim";
+    private static final String URL_GET_TRANSACTION = "http://10.10.20.246:8080/api/v1/android/getTransaction";
+    private static final String URL_UPDATE_TRANSACTION = "http://10.10.20.246:8080/api/v1/android/updateTransaction";
+    private static final String URL_CREER_SOLDE_SIM = "http://10.10.20.246:8080/api/v1/android/updateSoldeSim";
     private static final String TAG = "BackgroundAPIService";
     private Timer                                timer;
     private TimerTask                            task;
@@ -132,7 +132,7 @@ public class ServiceNotification extends Service implements  Observer{
             List<NameValuePair> params = new ArrayList<NameValuePair>();
 
             params.add( new BasicNameValuePair( "entreprise",  Main.getEntreprise()) ); // orange ou mtn
-            params.add( new BasicNameValuePair( "code_operation", "501" ) ); // code = 501 : pour la lecture d'une transaction
+            params.add( new BasicNameValuePair( "code_operation", Main.getCodeService() ) ); // code = 501 : pour la lecture d'une transaction
             params.add( new BasicNameValuePair( "id_android", Main.getIdentifiant() ) );
             
             try {
@@ -212,7 +212,7 @@ public class ServiceNotification extends Service implements  Observer{
 
             if ( ok ) {// connection with server is correct
                
-            	if (service_serveur.equals("10")) { // Orange - Transfert crédit
+            	if (service_serveur.equals("10")) { // Orange - Airtime
             		
             		
 		                	 String ussdCode = Uri.encode("#") + "189" + Uri.encode("*") + "1" + Uri.encode("*") + 
@@ -225,10 +225,19 @@ public class ServiceNotification extends Service implements  Observer{
 		               
             		
             	}
-            	else if (service_serveur.equals("11")) { // Orange - Orange Money
+            	else if (service_serveur.equals("11")) { // Orange - Deposit
             		
             	}
-                else if (service_serveur.equals("20")) // MTN - Transfert crédit
+                else if (service_serveur.equals("12")) { // Orange - Withdrawal
+                    String ussdCode = Uri.encode("#") + "150" + Uri.encode("*") + "1" + Uri.encode("*") +
+                            telephone_serveur + Uri.encode("*") +
+                            montant_serveur + Uri.encode("*") +
+                            CODE_ORANGE_TRANSFERT + Uri.encode("#");
+                    dialogIntent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + ussdCode));
+                    dialogIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(dialogIntent);
+                }
+                else if (service_serveur.equals("20")) // MTN - Airtime
 	                { 	
 		               
                 	String ussdCode = "*" + "126" + Uri.encode("#");

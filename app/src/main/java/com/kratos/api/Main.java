@@ -61,15 +61,19 @@ public class Main extends Activity {
 		
 		// Création de la liste de service
 		list_service = new ArrayList<String>();
-		list_service.add("Orange - Orange Money");
-		list_service.add("Orange - Transfert crédit");
-		list_service.add("MTN - Mobile Money");
-		list_service.add("MTN - Transfert crédit");
+		list_service.add("Orange - Withdrawal");
+		list_service.add("Orange - Deposit");
+		list_service.add("Orange - Airtime");
+		list_service.add("MTN - Withdrawal");
+		list_service.add("MTN - Deposit");
+		list_service.add("MTN - Airtime");
 		
 		// Création de la liste des codes service
 		list_code_service = new ArrayList<String>();
+		list_code_service.add("12");
 		list_code_service.add("11");
 		list_code_service.add("10");
+		list_code_service.add("22");
 		list_code_service.add("21");
 		list_code_service.add("20");
 		
