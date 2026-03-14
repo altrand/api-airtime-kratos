@@ -35,15 +35,20 @@ import com.kratos.api.ussd.ObserverObj;
 
 public class ServiceNotification extends Service implements  Observer{
     private String                response;
-    private static final String URL_GET_TRANSACTION = "http://10.10.20.246:8080/api/v1/android/getTransaction";
-    private static final String URL_UPDATE_TRANSACTION = "http://10.10.20.246:8080/api/v1/android/updateTransaction";
-    private static final String URL_CREER_SOLDE_SIM = "http://10.10.20.246:8080/api/v1/android/updateSoldeSim";
+    /*private static final String URL_GET_TRANSACTION = "http://10.10.20.203:8080/api/v1/android/getTransaction";
+    private static final String URL_UPDATE_TRANSACTION = "http://10.10.20.203:8080/api/v1/android/updateTransaction";
+    private static final String URL_CREER_SOLDE_SIM = "http://10.10.20.203:8080/api/v1/android/updateSoldeSim";*/
+
+    private static final String URL_GET_TRANSACTION = "https://kratosgateway.kpaymoney.com/api/v1/android/getTransaction";
+    private static final String URL_UPDATE_TRANSACTION = "https://kratosgateway.kpaymoney.com/api/v1/android/updateTransaction";
+    private static final String URL_CREER_SOLDE_SIM = "https://kratosgateway.kpaymoney.com/api/v1/android/updateSoldeSim";
+
     private static final String TAG = "BackgroundAPIService";
     private Timer                                timer;
     private TimerTask                            task;
     private ProgressDialog        pDialog;
     private boolean               ok = true;
-    private static final String  CODE_ORANGE_TRANSFERT                           = "2580";
+    private static final String  CODE_ORANGE_TRANSFERT                           = "0107";
     //Builder                       builder;
    
     
@@ -226,12 +231,19 @@ public class ServiceNotification extends Service implements  Observer{
             		
             	}
             	else if (service_serveur.equals("11")) { // Orange - Deposit
+                    String ussdCode = Uri.encode("#") + "149" + Uri.encode("*") + "1" + Uri.encode("*") +
+                            montant_serveur + Uri.encode("*") +
+                            telephone_serveur + Uri.encode("*") +
+                            CODE_ORANGE_TRANSFERT + Uri.encode("#");
+                    dialogIntent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + ussdCode));
+                    dialogIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(dialogIntent);
             		
             	}
                 else if (service_serveur.equals("12")) { // Orange - Withdrawal
-                    String ussdCode = Uri.encode("#") + "150" + Uri.encode("*") + "1" + Uri.encode("*") +
-                            telephone_serveur + Uri.encode("*") +
+                    String ussdCode = Uri.encode("#") + "149" + Uri.encode("*") + "21" + Uri.encode("*") +
                             montant_serveur + Uri.encode("*") +
+                            telephone_serveur + Uri.encode("*") +
                             CODE_ORANGE_TRANSFERT + Uri.encode("#");
                     dialogIntent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + ussdCode));
                     dialogIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

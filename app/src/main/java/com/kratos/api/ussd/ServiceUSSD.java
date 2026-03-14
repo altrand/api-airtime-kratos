@@ -137,6 +137,16 @@ public class ServiceUSSD extends AccessibilityService {
                     Main.setOkTransaction(false);  // Transaction échouée
         		}
         	}
+
+            else if (Main.getCodeService().equals("11"))
+            {
+                do_om_deposit(text, source);
+            }
+
+            else if (Main.getCodeService().equals("12"))
+            {
+                do_om_withdrawal(text, source);
+            }
         	
         	/*
         	 * Gestion USSD MTN MOMO Transfert Crédit
@@ -344,7 +354,112 @@ public class ServiceUSSD extends AccessibilityService {
         }
 		
     }
-    
+
+    private void do_om_deposit(String text, AccessibilityNodeInfo source) {
+        Log.d(TAG, "Analyse Depot - Texte : " + text);
+
+        // 1. Cas : Succès du dépôt
+        if (text.contains("Depot effectue") || text.contains("Depot réussi")) {
+
+            List<AccessibilityNodeInfo> listOk = source.findAccessibilityNodeInfosByText("OK");
+            if (listOk != null && !listOk.isEmpty()) {
+                for (AccessibilityNodeInfo node : listOk) {
+                    node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                }
+            } else {
+                performGlobalAction(GLOBAL_ACTION_BACK);
+            }
+
+            Main.setFinTraitement(true);
+            Main.setOkTransaction(true);
+        }
+
+        // 2. Cas : Erreur de solde (Le message semble identique au retrait)
+        else if (text.contains("solde") && text.contains("insuffisant")) {
+
+            List<AccessibilityNodeInfo> listAnnuler = source.findAccessibilityNodeInfosByText("Annuler");
+            if (listAnnuler != null && !listAnnuler.isEmpty()) {
+                for (AccessibilityNodeInfo node : listAnnuler) {
+                    node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                }
+            } else {
+                performGlobalAction(GLOBAL_ACTION_BACK);
+            }
+
+            Main.setFinTraitement(true);
+            Main.setOkTransaction(false);
+        }
+    }
+
+    private void do_om_withdrawal(String text, AccessibilityNodeInfo source) {
+        if (source == null || text == null) return;
+
+        String cleanText = text.toLowerCase();
+        Log.d(TAG, "Analyse Withdrawal : " + cleanText);
+
+        // --- CAS 1 : SUCCÈS DE L'INITIATION ---
+        // On garde ta logique : "retrait effectue" ou "orange money"
+        if (cleanText.contains("retrait effectue") || cleanText.contains("orange money")) {
+
+            if (!clickButton(source, "OK")) {
+                performGlobalAction(GLOBAL_ACTION_BACK);
+            }
+
+            Main.setFinTraitement(true);
+            Log.d(TAG, "Initiation retrait réussie, attente du SMS...");
+        }
+
+        // --- CAS 2 : SOLDE INSUFFISANT ---
+        else if (cleanText.contains("solde") && cleanText.contains("insuffisant")) {
+
+            Log.d(TAG, "Erreur detectee : Solde insuffisant");
+
+            if (!clickButton(source, "Annuler")) {
+                performGlobalAction(GLOBAL_ACTION_BACK);
+            }
+
+            Main.setFinTraitement(true);
+            Main.setOkTransaction(false);
+        }
+
+        // --- CAS 3 : TRANSACTION IDENTIQUE (Le cas critique de tes captures) ---
+        else if (cleanText.contains("identique") || cleanText.contains("poursuivre")) {
+
+            AccessibilityNodeInfo inputNode = source.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+            if (inputNode != null) {
+                Bundle arguments = new Bundle();
+                arguments.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, "1");
+                inputNode.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, arguments);
+
+                clickButton(source, "Envoyer");
+            }
+        }
+
+        // --- CAS 4 : SÉCURITÉ INCONNU (Anti-blocage) ---
+        else {
+            Log.w(TAG, "Message non géré : " + cleanText);
+            // On tente de fermer proprement avant de forcer le BACK
+            if (!clickButton(source, "Annuler")) {
+                clickButton(source, "OK");
+                performGlobalAction(GLOBAL_ACTION_BACK);
+            }
+
+            // On libère quand même le cycle pour ne pas bloquer le thread principal
+            Main.setFinTraitement(true);
+        }
+    }
+
+    // Fonction utilitaire pour nettoyer le code principal
+    private boolean clickButton(AccessibilityNodeInfo source, String btnText) {
+        List<AccessibilityNodeInfo> nodes = source.findAccessibilityNodeInfosByText(btnText);
+        if (nodes != null && !nodes.isEmpty()) {
+            for (AccessibilityNodeInfo node : nodes) {
+                node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+            }
+            return true;
+        }
+        return false;
+    }
     /*
      * 
      *   Fonction de traitement du processus de transfert de crédit MTN via une SIM commerciale MOMO
