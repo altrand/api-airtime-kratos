@@ -2,9 +2,12 @@ package com.kratos.api;
 
 import java.util.ArrayList;
 import java.util.regex.Pattern;
+
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Vibrator;
 import android.view.View;
@@ -26,7 +29,7 @@ public class Main extends Activity {
     private static final String  EN_MARCHE                            = "en marche";
     private static final int  TIME_FREQUENCE                            = 6000;
     private static final String  EN_ARRET                            = "en arret";
-    private static final String  ANDROID_IDENTIFIANT                            = "leecashAndroid01";
+    public static final String  ANDROID_IDENTIFIANT                            = "android01";
     
     EditText editFrequence,editIdentifiant ;
     Spinner inputEntreprise;
@@ -36,19 +39,28 @@ public class Main extends Activity {
 	private static boolean isOkTransaction = false;
 	private static int suiviUSSD = 0;
 	private static String entreprise;
-	private static String identifiant, telephone, montant, identifiant_transaction;
+	public static String identifiant, telephone, montant, identifiant_transaction, service_serveur;
 	 TextView textFonctionnement;
-
-
 	ArrayList<String> list_service, list_code_service;
 	protected String tempFrequence;
 	protected String tempIdentifiant;
 	protected boolean isConfiguration = false ;
 	protected boolean isStart = false;
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.main);
+
+		// --- AJOUT DE LA DEMANDE DE PERMISSION SMS ---
+        // --- AJOUT DE LA DEMANDE DE PERMISSION SMS (Version compatible) ---
+        if (androidx.core.content.ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS)
+                != PackageManager.PERMISSION_GRANTED) {
+
+            androidx.core.app.ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_PHONE_STATE, Manifest.permission.CALL_PHONE}, 1);
+        }
+
 		Button buttonDemarrer=(Button)findViewById(R.id.buttonDemarrer); 
 		Button buttonArreter=(Button)findViewById(R.id.buttonArreter); 
 		Button buttonValidation=(Button)findViewById(R.id.buttonValidation); 
@@ -61,6 +73,7 @@ public class Main extends Activity {
 		
 		// Création de la liste de service
 		list_service = new ArrayList<String>();
+		list_service.add("Orange - Deposit/Withdrawal");
 		list_service.add("Orange - Withdrawal");
 		list_service.add("Orange - Deposit");
 		list_service.add("Orange - Airtime");
@@ -70,6 +83,7 @@ public class Main extends Activity {
 		
 		// Création de la liste des codes service
 		list_code_service = new ArrayList<String>();
+		list_code_service.add("112");
 		list_code_service.add("12");
 		list_code_service.add("11");
 		list_code_service.add("10");
@@ -246,7 +260,7 @@ public class Main extends Activity {
                 //spinnerPosition = position;
                 setCodeService(list_code_service.get( position ));
                 
-                if (position == 0 || position == 1)
+                if (position == 0 || position == 1 || position == 2 || position == 3)
                 	setEntreprise("orange"); 
                 else setEntreprise("mtn");
                 
@@ -291,7 +305,8 @@ public void onSaveInstanceState( Bundle savedInstanceState ) {
     savedInstanceState.putString( "frequence", frequence );
     savedInstanceState.putString( "entreprise", entreprise );
     savedInstanceState.putString( "codeService", codeService );
-    
+	savedInstanceState.putString( "service_serveur", service_serveur );
+
     savedInstanceState.putBoolean("isStart", isStart);
     savedInstanceState.putBoolean("isConfiguration", isConfiguration);
    
@@ -315,6 +330,7 @@ public void onRestoreInstanceState( Bundle savedInstanceState ) {
     frequence = savedInstanceState.getString( "frequence" );
     entreprise = savedInstanceState.getString( "entreprise" );
     codeService = savedInstanceState.getString( "codeService" );
+	service_serveur = savedInstanceState.getString( "service_serveur" );
     
     isStart = savedInstanceState.getBoolean( "isStart");
     isConfiguration = savedInstanceState.getBoolean( "isConfiguration");
@@ -378,4 +394,10 @@ public static String getIdentifiant_transaction() {
 public static void setIdentifiant_transaction(String identifiant_transaction) {
 	Main.identifiant_transaction = identifiant_transaction;
 }
+public static void setServiceServeur(String serviceServeur) {
+	Main.service_serveur = serviceServeur ;
+	}
+	public static String getServiceServeur() {
+		return service_serveur;
+	}
 }

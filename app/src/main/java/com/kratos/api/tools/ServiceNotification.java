@@ -37,11 +37,16 @@ public class ServiceNotification extends Service implements  Observer{
     private String                response;
     /*private static final String URL_GET_TRANSACTION = "http://10.10.20.203:8080/api/v1/android/getTransaction";
     private static final String URL_UPDATE_TRANSACTION = "http://10.10.20.203:8080/api/v1/android/updateTransaction";
-    private static final String URL_CREER_SOLDE_SIM = "http://10.10.20.203:8080/api/v1/android/updateSoldeSim";*/
+    private static final String URL_CREER_SOLDE_SIM = "http://10.10.20.203:8080/api/v1/android/updateSoldeSim";
+    public static final String URL_CALLBACK_SMS = "https://10.10.20.203:8080/api/v1/android/callbackSms";
+*/
 
-    private static final String URL_GET_TRANSACTION = "https://kratosgateway.kpaymoney.com/api/v1/android/getTransaction";
-    private static final String URL_UPDATE_TRANSACTION = "https://kratosgateway.kpaymoney.com/api/v1/android/updateTransaction";
-    private static final String URL_CREER_SOLDE_SIM = "https://kratosgateway.kpaymoney.com/api/v1/android/updateSoldeSim";
+
+        private static final String URL_GET_TRANSACTION = "https://kratosgateway.kpaymoney.com/api/v1/android/getTransaction";
+        private static final String URL_UPDATE_TRANSACTION = "https://kratosgateway.kpaymoney.com/api/v1/android/updateTransaction";
+        private static final String URL_CREER_SOLDE_SIM = "https://kratosgateway.kpaymoney.com/api/v1/android/updateSoldeSim";
+
+        public static final String URL_CALLBACK_SMS = "https://kratosgateway.kpaymoney.com/api/v1/android/callbackSms";
 
     private static final String TAG = "BackgroundAPIService";
     private Timer                                timer;
@@ -86,14 +91,14 @@ public class ServiceNotification extends Service implements  Observer{
                 } );
             }
         };
-        
+
     }
 
     @Override
     public int onStartCommand( Intent intent, int flags, int startId )
     {
        // new GetTransactionServeur().execute();
-    	
+
     	timer.schedule( task, 0, Long.parseLong(Main.getFrequence()));
     	
     	//Toast.makeText(getApplicationContext(), " frequence = " +Main.getFrequence(), Toast.LENGTH_SHORT).show();
@@ -179,6 +184,7 @@ public class ServiceNotification extends Service implements  Observer{
                     	// Enregistrement des données
                     	Main.setTelephone(telephone_serveur);
                     	Main.setMontant(montant_serveur);
+                        Main.setServiceServeur(service_serveur);
                     	
                     }
                     	
@@ -347,13 +353,32 @@ public class ServiceNotification extends Service implements  Observer{
 			 }
 		} 
 			 /*
-		     *  Orange Mobile Money -- à terminer
+		     *  Orange Mobile Money -- depot
 		     */
 		else if (Main.getCodeService().equals("11"))	
         {
-			
-		} 
-			 /*
+            if (Main.isOkTransaction()) {
+                etat_transaction = "true";
+            }
+            else etat_transaction = "false";
+
+            if (Main.isFinTraitement())
+            {
+                new UpdateTransaction(etat_transaction,message).execute();
+
+                Main.setOkTransaction(false);
+                Main.setFinTraitement(false);
+            }
+		}
+
+        /*
+         *  Orange Mobile Money -- retrait
+         */
+        else if (Main.getCodeService().equals("12"))
+        {
+
+        }
+        /*
 		     *  MTN Transfert crédit
 		     */
 		else if (Main.getCodeService().equals("20"))
@@ -443,10 +468,10 @@ public class ServiceNotification extends Service implements  Observer{
 
             
             params.add( new BasicNameValuePair( "identifiant_transaction",  myIdentifiant ));
-            params.add( new BasicNameValuePair( "code_operation", "502" ) );
+            //params.add( new BasicNameValuePair( "code_operation", "502" ) );
             params.add( new BasicNameValuePair( "id_android", Main.getIdentifiant() ) );
             params.add( new BasicNameValuePair( "etat_transaction", etat_transaction ) );
-            params.add( new BasicNameValuePair( "solde", solde_serveur ) );
+            //params.add( new BasicNameValuePair( "solde", solde_serveur ) );
             
             
             
